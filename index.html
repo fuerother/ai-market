@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="AI工具集市 AI-Market：用户在这里找 AI 工具、买 AI 工具、讨论 AI 工具、避坑 AI 工具。"
+    />
+    <title>AI工具集市 AI-Market</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav-shell" aria-label="主导航">
+        <a class="brand" href="#hero" aria-label="AI工具集市首页">
+          <span>AI工具集市</span>
+          <strong>AI-Market</strong>
+        </a>
+        <button class="nav-toggle" type="button" aria-label="展开导航" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <div class="nav-links">
+          <a href="#market">找工具</a>
+          <a href="#market">用工具</a>
+          <a href="#compare">工具对比</a>
+          <a href="#avoid">避坑</a>
+          <a href="#discussion">讨论广场</a>
+          <a href="#join">加入我们</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="hero">
+        <div class="hero-inner">
+          <h1>你想用 AI 做什么？</h1>
+          <p class="hero-copy">
+            输入需求，帮你找到合适的 AI 工具、测评和避坑提醒。
+          </p>
+          <form class="search-panel" id="searchForm">
+            <label class="sr-only" for="toolSearch">你想用 AI 做什么？</label>
+            <input
+              id="toolSearch"
+              name="toolSearch"
+              type="search"
+              placeholder="你想用 AI 做什么？例如：改简历 / 做PPT / 写小红书 / 工具对比"
+            />
+            <div class="search-actions">
+              <button class="btn btn-primary" type="submit">搜索工具</button>
+              <button class="btn btn-ghost" type="button" data-action="ai-guide">AI帮我选</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="quick-entry" aria-label="核心入口">
+        <a class="entry-card entry-blue" href="#market">
+          <span class="entry-character">找</span>
+          <span class="entry-copy">
+            <strong>找 AI 工具</strong>
+            <em>按场景、分类、价格查找</em>
+          </span>
+        </a>
+        <a class="entry-card entry-blue" href="#market">
+          <span class="entry-character">用</span>
+          <span class="entry-copy">
+            <strong>用 AI 工具</strong>
+            <em>直接进入工具，快速开始</em>
+          </span>
+        </a>
+        <a class="entry-card entry-orange" href="#compare">
+          <span class="entry-character">比</span>
+          <span class="entry-copy">
+            <strong>比 AI 工具</strong>
+            <em>看同类 AI 工具谁更好用</em>
+          </span>
+        </a>
+        <a class="entry-card entry-orange" href="#avoid">
+          <span class="entry-character">坑</span>
+          <span class="entry-copy">
+            <strong>看 AI 工具避坑</strong>
+            <em>查看真实反馈和消费提醒</em>
+          </span>
+        </a>
+      </section>
+
+      <section class="section market-section" id="market">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Market</p>
+            <h2>精选工具集市</h2>
+            <p class="market-hint">工具仍在持续测评中，欢迎反馈好用或踩坑体验。</p>
+          </div>
+        </div>
+
+        <div class="market-layout">
+          <div class="tools-panel">
+            <div class="tools-grid" id="toolsGrid" aria-label="精选工具列表"></div>
+            <button class="link-button all-tools-button" type="button" data-message="完整工具库页面建设中，后续会展示更多候选工具。">
+              查看全部工具
+            </button>
+          </div>
+
+          <aside class="ranking-panel" aria-labelledby="rankingTitle">
+            <div class="ranking-head">
+              <p class="eyebrow">Trending</p>
+              <h2 id="rankingTitle">种子工具推荐榜</h2>
+              <p class="ranking-note">根据常见 AI 使用场景人工精选，后续接入真实点击、使用和反馈数据。</p>
+            </div>
+            <ol class="ranking-list" id="rankingList"></ol>
+            <button class="link-button" type="button" data-message="完整榜单功能开发中，你可以先通过反馈入口告诉我们你最想看的榜单。">
+              查看完整榜单
+            </button>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section split-section">
+        <div class="content-block" id="compare">
+          <div class="section-heading compact compare-heading">
+            <div>
+              <p class="eyebrow">Compare</p>
+              <h2>工具对比</h2>
+            </div>
+            <p class="compact-note">帮用户快速选择合适的 AI 工具。</p>
+          </div>
+          <div class="article-list" id="compareList"></div>
+        </div>
+
+        <div class="content-block" id="avoid">
+          <div class="section-heading compact avoid-heading">
+            <div>
+              <p class="eyebrow warning-text">Avoid</p>
+              <h2>避坑与真实反馈</h2>
+            </div>
+            <p class="compact-note">把使用体验、付费提醒和真实反馈放在购买前。</p>
+          </div>
+          <div class="article-list warning-list" id="avoidList"></div>
+        </div>
+      </section>
+
+      <section class="section discussion-section" id="discussion">
+        <div class="section-heading compact discussion-heading">
+          <div>
+            <p class="eyebrow">Community</p>
+            <h2>AI 工具讨论广场</h2>
+          </div>
+          <p class="compact-note">论坛功能建设中，后续用户可以在这里讨论工具使用体验、提问、测评、避坑和推荐工具。</p>
+        </div>
+        <div class="discussion-grid" aria-label="AI 工具讨论入口">
+          <button class="discussion-card" type="button" data-discussion>
+            <span class="discussion-title"><span aria-hidden="true">💬</span><strong>工具求助</strong></span>
+            <span>不知道用哪个工具，可以来这里问</span>
+          </button>
+          <button class="discussion-card" type="button" data-discussion>
+            <span class="discussion-title"><span aria-hidden="true">⭐</span><strong>使用反馈</strong></span>
+            <span>分享工具好不好用、哪里有坑</span>
+          </button>
+          <button class="discussion-card" type="button" data-discussion>
+            <span class="discussion-title"><span aria-hidden="true">🧪</span><strong>工具测评</strong></span>
+            <span>发布工具实测、对比和体验</span>
+          </button>
+          <button class="discussion-card" type="button" data-discussion>
+            <span class="discussion-title"><span aria-hidden="true">🛠</span><strong>共创建议</strong></span>
+            <span>一起完善 AI-Market 的工具库和规则</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="join-section" id="join">
+        <div class="join-copy">
+          <p class="eyebrow">Build Together</p>
+          <h2>告诉我们你想找什么 AI 工具，也欢迎一起建设这个集市</h2>
+          <p>
+            当前版本先通过反馈入口收集需求、工具推荐和共创意向。后台与真实表单接入后，这里会替换为正式提交链路。
+          </p>
+        </div>
+        <div class="join-actions" aria-label="反馈与参与入口">
+          <button class="feedback-card" type="button" data-form="need">
+            <strong>我想找工具</strong>
+            <span>提交你想用 AI 解决的具体问题</span>
+          </button>
+          <button class="feedback-card" type="button" data-form="recommend">
+            <strong>我想推荐工具</strong>
+            <span>推荐值得收录或测评的 AI 工具</span>
+          </button>
+          <button class="feedback-card" type="button" data-form="join">
+            <strong>我想参与建设</strong>
+            <span>加入产品、开发、运营或内容测评</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <strong>AI工具集市 AI-Market</strong>
+        <p>一个正在建设中的 AI 工具社区型集市项目。</p>
+      </div>
+      <ul>
+        <li>GitHub 项目地址：待补充</li>
+        <li>联系邮箱：待补充</li>
+        <li>当前版本：V0.1</li>
+      </ul>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
